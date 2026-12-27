@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@theme inline {
+  --color-vv-bg: #f6f8f7;
+  --color-vv-surface: #ffffff;
+  --color-vv-border: #e5ebe8;
+  --color-vv-emerald: #0b8f5a;
+  --color-vv-emerald-dark: #065f46;
+  --color-vv-indigo: #4f46e5;
+  --color-vv-amber: #f59e0b;
+  --color-vv-orange: #ea580c;
+  --color-vv-crimson: #dc2626;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background-color: #f6f8f7;
+  color: #0f172a;
+}
+
+html.dark body {
+  background-color: #0b1215;
+  color: #f1f5f9;
+}
+
+/* Custom sleek range slider for Finance Calculator */
+input[type="range"].vv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #d1fae5;
+  outline: none;
+}
+
+input[type="range"].vv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0b8f5a;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(11, 143, 90, 0.35);
+  cursor: pointer;
+}
+
+/* Fix Leaflet z-index below header/modals */
+.leaflet-container {
+  z-index: 1;
+  font-family: inherit;
+}
+
+/* Print stylesheet for clean Feasibility Report PDF export */
+@media print {
+  aside,
+  header,
+  .no-print,
+  .vv-fab {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

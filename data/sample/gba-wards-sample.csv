@@ -1,0 +1,7 @@
+ward_code,ward_name,corporation,source_type,source_label,center_lat,center_lng,area_sq_km,population,households,literacy_rate,workforce_rate,year
+BWCC-128,Nagarbhavi (2nd Stage / BDA),BWCC/GBA,PROXY_ESTIMATE,Sample Calibration Template — Replace with official Census/GBA ward roll,12.96824,77.51266,2.85,54200,13900,89.4,47.1,2025
+BWCC-129,Jnana Bharathi / Bangalore Univ Belt,BWCC/GBA,PROXY_ESTIMATE,Sample Calibration Template — Replace with official Census/GBA ward roll,12.95020,77.50150,5.20,62400,15800,87.8,44.5,2025
+BWCC-127,Moodalapalya / Nagarbhavi 1st Stage,BWCC/GBA,PROXY_ESTIMATE,Sample Calibration Template — Replace with official Census/GBA ward roll,12.97180,77.52360,2.10,49800,12750,88.9,46.8,2025
+BWCC-131,Nayandahalli / Chandra Layout,BWCC/GBA,PROXY_ESTIMATE,Sample Calibration Template — Replace with official Census/GBA ward roll,12.95440,77.52450,2.45,58600,15100,87.2,48.0,2025
+BWCC-123,Vijayanagar West,BWCC/GBA,PROXY_ESTIMATE,Sample Calibration Template — Replace with official Census/GBA ward roll,12.97140,77.53210,1.95,52100,13400,90.1,48.4,2025
+BWCC-126,Sir M.V. Layout / Ullal Belt,BWCC/GBA,PROXY_ESTIMATE,Sample Calibration Template — Replace with official Census/GBA ward roll,12.96420,77.48480,4.10,47500,12150,86.5,45.2,2025

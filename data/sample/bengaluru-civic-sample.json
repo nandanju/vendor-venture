@@ -1,0 +1,56 @@
+[
+  {
+    "externalId": "blr-civic-bda-nagarbhavi-bus",
+    "markerType": "bus_stop",
+    "name": "Nagarbhavi BDA Complex BMTC Bus Stop",
+    "lat": 12.9679,
+    "lng": 77.5122,
+    "wardName": "Nagarbhavi",
+    "sourceLabel": "Sample Bengaluru Open Data Template"
+  },
+  {
+    "externalId": "blr-civic-indira-nagarbhavi",
+    "markerType": "indira_canteen",
+    "name": "Indira Canteen — Nagarbhavi 2nd Stage",
+    "lat": 12.9636,
+    "lng": 77.5114,
+    "wardName": "Nagarbhavi",
+    "sourceLabel": "Sample Bengaluru Open Data Template"
+  },
+  {
+    "externalId": "blr-civic-mg-bda-park",
+    "markerType": "park",
+    "name": "Mahatma Gandhi BDA Park, Nagarbhavi",
+    "lat": 12.9665,
+    "lng": 77.5105,
+    "wardName": "Nagarbhavi",
+    "sourceLabel": "Sample Bengaluru Open Data Template"
+  },
+  {
+    "externalId": "blr-civic-orr-parking",
+    "markerType": "parking",
+    "name": "BDA Complex Public Parking Zone",
+    "lat": 12.9685,
+    "lng": 77.5131,
+    "wardName": "Nagarbhavi",
+    "sourceLabel": "Sample Bengaluru Open Data Template"
+  },
+  {
+    "externalId": "blr-civic-kle-commercial",
+    "markerType": "commercial_node",
+    "name": "KLE / NLSIU Student Commercial Corridor",
+    "lat": 12.9571,
+    "lng": 77.5145,
+    "wardName": "Jnana Bharathi",
+    "sourceLabel": "Sample Bengaluru Open Data Template"
+  },
+  {
+    "externalId": "blr-civic-drait-campus",
+    "markerType": "commercial_node",
+    "name": "Dr. Ambedkar Institute of Technology Campus Gate",
+    "lat": 12.9646,
+    "lng": 77.50659,
+    "wardName": "Mallathahalli / Nagarbhavi",
+    "sourceLabel": "OpenStreetMap way/113384298 (PIN 560072)"
+  }
+]

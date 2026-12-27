@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String              @id @default(cuid())
+  email             String              @unique
+  name              String
+  passwordHash      String
+  role              String              @default("USER") // "USER" | "ADMIN"
+  loyaltyPoints     Int                 @default(0)
+  preferredLanguage String              @default("en") // en | kn | hi | te | ta | mr
+  defaultCapital    Float               @default(150000)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  reports           FeasibilityReport[]
+  submissions       CommunityBusiness[] @relation("SubmittedBy")
+  reviewedShops     CommunityBusiness[] @relation("ReviewedBy")
+  loyaltyLedger     LoyaltyLedger[]
+  auditLogs         AuditLog[]
+}
+
+model OverpassCache {
+  id          String   @id @default(cuid())
+  cacheKey    String   @unique
+  lat         Float
+  lng         Float
+  radiusKm    Float
+  categoryId  String
+  source      String   @default("OSM_OVERPASS")
+  payloadJson String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model WardDemographic {
+  id             String   @id @default(cuid())
+  wardCode       String   @unique
+  wardName       String
+  corporation    String   @default("BWCC/GBA")
+  sourceType     String   @default("PROXY_ESTIMATE") // DIRECT_DATA | PROXY_ESTIMATE
+  sourceLabel    String
+  centerLat      Float
+  centerLng      Float
+  areaSqKm       Float
+  population     Int
+  households     Int
+  literacyRate   Float?
+  workforceRate  Float?
+  polygonGeoJson String?
+  year           Int      @default(2025)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([centerLat, centerLng])
+}
+
+model CivicMarker {
+  id          String   @id @default(cuid())
+  externalId  String?  @unique
+  markerType  String   // bus_stop | indira_canteen | streetlight | waste_point | commercial_node | park | parking
+  name        String
+  lat         Float
+  lng         Float
+  wardName    String?
+  sourceLabel String   @default("Bengaluru Open Data / BWCC")
+  metaJson    String?
+  createdAt   DateTime @default(now())
+
+  @@index([lat, lng])
+}
+
+model CommunityBusiness {
+  id              String    @id @default(cuid())
+  name            String
+  categoryId      String
+  categoryLabel   String
+  address         String
+  landmark        String?
+  lat             Float
+  lng             Float
+  photoUrl        String?
+  status          String    @default("PENDING") // PENDING | UNDER_REVIEW | VERIFIED | REJECTED
+  isDemo          Boolean   @default(false) // Excluded from live real-world scoring
+  adminNote       String?
+  pointsAwarded   Int       @default(0)
+  callRequestedAt DateTime?
+  meetingRoomId   String?
+  submittedById   String
+  submittedBy     User      @relation("SubmittedBy", fields: [submittedById], references: [id], onDelete: Cascade)
+  reviewedById    String?
+  reviewedBy      User?     @relation("ReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status])
+  @@index([lat, lng])
+  @@index([meetingRoomId])
+}
+
+model LoyaltyLedger {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  delta       Int
+  reason      String
+  referenceId String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorName  String
+  action     String
+  entityType String
+  entityId   String
+  entityName String
+  statusTo   String?
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model FeasibilityReport {
+  id                      String   @id @default(cuid())
+  userId                  String?
+  user                    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  title                   String
+  locationLabel           String
+  lat                     Float
+  lng                     Float
+  radiusKm                Float
+  categoryId              String
+  categoryLabel           String
+  customCategory          String?
+  availableCapital        Float
+  totalScore              Int
+  verdictTier             String   // STRONG | MODERATE | LOW
+  verdictLabel            String
+  estimatedPopulation     Int
+  populationDataStatus    String
+  osmCount                Int      @default(0)
+  googleCount             Int      @default(0)
+  verifiedCommunityCount  Int      @default(0)
+  nearestCompetitorName   String?
+  nearestCompetitorDistKm Float?
+  aiProvider              String   @default("gemini")
+  snapshotJson            String
+  createdAt               DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([categoryId])
+}
+
+model WebRtcSignal {
+  id         String   @id @default(cuid())
+  roomId     String
+  senderRole String   // ADMIN | USER
+  senderId   String?
+  signalType String   // offer | answer | ice | join | leave | call_invite | call_end
+  payload    String
+  createdAt  DateTime @default(now())
+
+  @@index([roomId, createdAt])
+  @@index([createdAt])
+}

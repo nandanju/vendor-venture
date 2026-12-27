@@ -1,0 +1,21 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: vendor-venture-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vendor
+      POSTGRES_PASSWORD: vendor_dev
+      POSTGRES_DB: vendor_venture
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vendor -d vendor_venture"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgis_data:
